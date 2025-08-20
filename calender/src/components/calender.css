@@ -1,0 +1,79 @@
+.calendar-month-container {
+  font-family: Arial, sans-serif;
+  user-select: none;
+  position: relative;
+}
+
+.week-header {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+}
+
+.week-day {
+  flex: 1;
+  text-align: center;
+  padding: 6px 0;
+  font-weight: bold;
+  border-right: 1px solid #ddd;
+}
+
+.week-day:last-child {
+  border-right: none;
+}
+
+.weeks-container {
+  position: relative;
+}
+
+.week-row {
+  display: flex;
+}
+
+.day-cell {
+  flex: 1;
+  min-height: 80px;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+  padding: 2px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.day-cell:last-child {
+  border-right: none;
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px;
+}
+
+.task-bar {
+  position: absolute;
+  height: 24px;
+  border-radius: 4px;
+  color: #fff;
+  padding: 2px 6px;
+  cursor: grab;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.task-todo { background-color: #3498db; }
+.task-inprogress { background-color: #f1c40f; }
+.task-review { background-color: #9b59b6; }
+.task-completed { background-color: #2ecc71; }
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+  cursor: ew-resize;
+}
+
+.resize-handle.left { left: 0; border-radius: 4px 0 0 4px; }
+.resize-handle.right { right: 0; border-radius: 0 4px 4px 0; }

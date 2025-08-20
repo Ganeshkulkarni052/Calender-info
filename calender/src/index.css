@@ -1,0 +1,119 @@
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+}
+
+.week-header div {
+  text-align: center;
+  font-weight: bold;
+  padding: 8px 0;
+  border-right: 1px solid #ddd;
+}
+
+.week-header div:last-child {
+  border-right: none;
+}
+
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.day-cell {
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  min-height: 80px;
+  position: relative;
+  padding: 2px;
+  box-sizing: border-box;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.day-cell:hover {
+  background: #f9f9f9;
+}
+
+.day-cell:last-child {
+  border-right: none;
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.task-wrapper {
+  position: absolute;
+  height: 26px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  cursor: grab;
+  white-space: nowrap;
+  overflow: hidden;
+  top: 4px;
+}
+
+.task-todo { background-color: #3498db; }
+.task-inprogress { background-color: #f1c40f; }
+.task-review { background-color: #9b59b6; }
+.task-completed { background-color: #2ecc71; }
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  background: rgba(0,0,0,0.2);
+}
+
+.resize-handle.left { left: 0; border-radius: 4px 0 0 4px; }
+.resize-handle.right { right: 0; border-radius: 0 4px 4px 0; }
+
+.dragging {
+  opacity: 0.7;
+  z-index: 1000;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  width: 320px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
